@@ -164,7 +164,7 @@
     <p class="small" data-t="privacy"></p>
   </section>
 
-  <footer><span data-t="gift"></span> <a href="https://schweinerei.xyz" target="_blank" rel="noopener">schweinerei.xyz</a><br><a data-t="opensrc" href="https://github.com/schweinerei/vorleser" target="_blank" rel="noopener"></a></footer>
+  <footer><span data-t="gift"></span> <a id="homeLink" href="https://schweinerei.xyz" target="_blank" rel="noopener">schweinerei.xyz</a><br><a data-t="opensrc" href="https://github.com/schweinerei/vorleser" target="_blank" rel="noopener"></a></footer>
 </main>
 
 <script>
@@ -289,6 +289,8 @@ function applyLang(lg) {
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = T(el.dataset.tp));
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+  // Startseiten-Link nimmt die gewaehlte Sprache mit (Startseite liest ?sprache=de|en|ru).
+  const home = document.getElementById("homeLink"); if (home) home.href = "https://schweinerei.xyz/?sprache=" + LANG;
   if (typeof onProvider === "function" && $("provider").value !== "browser") { const v = $("voice").value, m = $("model").value; fillModels(); $("model").value = m; $("keyhelp").innerHTML = T($("provider").value === "eleven" ? "helpEleven" : "helpOpenai"); if ($("voice").value !== v) $("voice").value = v; }
   $("pause").textContent = T(S.paused ? "resume" : "pause");
   $("bookmarklet").href = bookmarkletHref();
