@@ -466,6 +466,12 @@ function makeWalker(blocks, web) {
     if (SKIP.has(tag)) return;
     let t = ctx;
     if (!t && web) t = web.type(el);
+    // Layout-Tabellen alter Seiten (ganze Seite in <table>, z. B. Blogs): Zellen wie Bloecke lesen, nicht als Tabellenzeilen.
+    // Datentabellen (eigene Kopfzellen oder Beschriftung) bleiben Tabellen.
+    if (tag === "TABLE" && el.querySelector("p, div, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, table") && ![...el.querySelectorAll("th, caption")].some(c => c.closest("table") === el)) {
+      [...el.querySelectorAll("td, th")].filter(c => c.closest("table") === el).forEach(c => walk(c, t));
+      return;
+    }
     if (!t) { if (isFoot(el)) t = "foot"; else if (isToc(el)) t = "toc"; else if (tag === "TABLE") t = "table"; else if (tag === "FIGCAPTION" || tag === "CAPTION") t = "caption"; }
     if (tag === "TABLE") { el.querySelectorAll("tr").forEach(tr => { const s = [...tr.children].map(c => c.textContent.replace(/\s+/g, " ").trim()).filter(Boolean).join(", "); if (s) push(t || "table", s, tr); }); return; }
     if (!t && web && (tag === "UL" || tag === "OL") && web.linkList(el)) t = "links";
