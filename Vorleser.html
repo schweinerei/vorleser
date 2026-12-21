@@ -40,6 +40,8 @@
   #drop { border:2px dashed var(--line); border-radius:12px; padding:28px; text-align:center; color:var(--soft); cursor:pointer; }
   #drop.hot { border-color:var(--accent); color:var(--text); }
   #bmbox { margin-top:14px; }
+  #bmbox.zeig a.btn.bm { border-style:solid; box-shadow:0 0 0 3px var(--accent); }
+  #bmzeig { margin:0 0 10px; }
   a.btn.bm { border:1px dashed var(--accent); cursor:grab; margin-bottom:6px; }
   .small { font-size:13px; color:var(--soft); }
   .check { display:flex; align-items:flex-start; gap:8px; color:var(--text); font-size:15px; margin:8px 0 0; cursor:pointer; }
@@ -92,6 +94,7 @@
         <div class="small" data-t="urlNote"></div>
       </div>
       <div id="bmbox" class="hide">
+        <div id="bmzeig" class="vertr warn hide" role="alert"></div>
         <a id="bookmarklet" class="btn bm" href="#" data-t="bmLink"></a>
         <div class="small" data-t="bmNote"></div>
       </div>
@@ -220,7 +223,7 @@ de: {
   urlNote: "Adresse einfügen und auf Vorlesen tippen. Die Adresse läuft über unseren Server, der die Seite für dich abholt; gespeichert wird nichts.",
   urlLaedt: "Hole die Seite ...",
   urlGeteilt: "Seite übernommen. Tippe auf Vorlesen.",
-  urlWenig: "Auf dieser Seite steht kaum Text; sie wird vermutlich erst im Browser gebaut. Nimm am Computer das Lesezeichen oder speichere die Seite als Datei.",
+  urlWenig: "Auf dieser Seite steht kaum Text (Bezahlschranke, Anmeldung, oder sie wird erst im Browser gebaut). Nimm das Lesezeichen „Seite vorlesen“ direkt darunter oder speichere die Seite als Datei.",
   urlErr_ungueltig: "Das ist keine gültige Webadresse.",
   urlErr_privat: "Diese Adresse ist nicht erlaubt, nur öffentliche Webseiten.",
   urlErr_nicht_erreichbar: "Die Seite ist nicht erreichbar.",
@@ -228,7 +231,7 @@ de: {
   urlErr_zeit: "Die Seite hat zu lange gebraucht. Bitte noch einmal versuchen.",
   urlErr_zu_gross: "Die Seite ist zu groß (über 5 MB).",
   urlErr_kein_html: "Unter dieser Adresse liegt keine Webseite, sondern z. B. ein PDF. Lade die Datei herunter und lege sie oben hinein.",
-  urlErr_gesperrt: "Die Seite lässt uns nicht hinein (Anmeldung oder Bezahlschranke). Nimm am Computer das Lesezeichen oder speichere die Seite als Datei.",
+  urlErr_gesperrt: "Die Seite lässt uns nicht hinein (Anmeldung oder Bezahlschranke). Nimm das Lesezeichen „Seite vorlesen“ direkt darunter: Es liest die Seite so, wie du sie in deinem Browser siehst. Oder speichere die Seite als Datei.",
   urlErr_rate_limited: "Zu viele Seiten in kurzer Zeit. Bitte kurz warten.",
   urlErr_fehler: "Das hat nicht geklappt. Bitte später noch einmal.",
   howUrl: "Webadresse: Fügst du oben eine Adresse ein, holt unser Server die Seite für dich ab und gibt sie nur an dein Gerät weiter. Wir speichern weder die Adresse noch den Inhalt. Für private oder eingeloggte Seiten nimm am Computer das Lesezeichen oder speichere die Seite als Datei, dann bleibt alles auf deinem Gerät.",
@@ -277,7 +280,7 @@ en: {
   urlNote: "Paste an address and tap Read aloud. The address goes through our server, which fetches the page for you; nothing is stored.",
   urlLaedt: "Fetching the page ...",
   urlGeteilt: "Page received. Tap Read aloud.",
-  urlWenig: "This page has hardly any text; it is probably built in the browser. On a computer use the bookmark, or save the page as a file.",
+  urlWenig: "This page has hardly any text (paywall, login, or it is built in the browser). Use the bookmark “Read page aloud” right below, or save the page as a file.",
   urlErr_ungueltig: "That is not a valid web address.",
   urlErr_privat: "This address is not allowed, only public web pages.",
   urlErr_nicht_erreichbar: "The page cannot be reached.",
@@ -285,7 +288,7 @@ en: {
   urlErr_zeit: "The page took too long. Please try again.",
   urlErr_zu_gross: "The page is too large (over 5 MB).",
   urlErr_kein_html: "This address is not a web page but e.g. a PDF. Download the file and drop it in above.",
-  urlErr_gesperrt: "The page does not let us in (login or paywall). On a computer use the bookmark, or save the page as a file.",
+  urlErr_gesperrt: "The page does not let us in (login or paywall). Use the bookmark “Read page aloud” right below: it reads the page as you see it in your browser. Or save the page as a file.",
   urlErr_rate_limited: "Too many pages in a short time. Please wait a moment.",
   urlErr_fehler: "That did not work. Please try again later.",
   howUrl: "Web address: if you paste an address above, our server fetches the page for you and passes it only to your device. We store neither the address nor the content. For private or logged-in pages use the bookmark on a computer, or save the page as a file; then everything stays on your device.",
@@ -334,7 +337,7 @@ ru: {
   urlNote: "Вставьте адрес и нажмите «Читать». Адрес проходит через наш сервер, который загружает страницу для вас; ничего не сохраняется.",
   urlLaedt: "Загружаю страницу ...",
   urlGeteilt: "Страница получена. Нажмите «Читать».",
-  urlWenig: "На этой странице почти нет текста; вероятно, она собирается в браузере. На компьютере используйте закладку или сохраните страницу файлом.",
+  urlWenig: "На этой странице почти нет текста (платный доступ, вход или она собирается в браузере). Используйте закладку «Прочитать страницу» прямо ниже или сохраните страницу файлом.",
   urlErr_ungueltig: "Это не похоже на веб-адрес.",
   urlErr_privat: "Этот адрес не разрешён, только открытые веб-страницы.",
   urlErr_nicht_erreichbar: "Страница недоступна.",
@@ -342,7 +345,7 @@ ru: {
   urlErr_zeit: "Страница отвечала слишком долго. Попробуйте ещё раз.",
   urlErr_zu_gross: "Страница слишком большая (больше 5 МБ).",
   urlErr_kein_html: "По этому адресу не веб-страница, а, например, PDF. Скачайте файл и перетащите его выше.",
-  urlErr_gesperrt: "Страница нас не пускает (вход или платный доступ). На компьютере используйте закладку или сохраните страницу файлом.",
+  urlErr_gesperrt: "Страница нас не пускает (вход или платный доступ). Используйте закладку «Прочитать страницу» прямо ниже: она читает страницу так, как вы видите её в своём браузере. Или сохраните страницу файлом.",
   urlErr_rate_limited: "Слишком много страниц за короткое время. Подождите немного.",
   urlErr_fehler: "Не получилось. Попробуйте позже.",
   howUrl: "Веб-адрес: если вы вставите адрес выше, наш сервер загрузит страницу и передаст её только на ваше устройство. Мы не сохраняем ни адрес, ни содержимое. Для личных страниц или страниц со входом используйте на компьютере закладку или сохраните страницу файлом, тогда всё остаётся на вашем устройстве.",
@@ -785,21 +788,29 @@ function audioFreigeben() {
     }
   } catch (e) {}
 }
+// Adressfeld scheitert an Login/Bezahlschranke/zu wenig Text: Meldung direkt beim Lesezeichen, dorthin springen und hervorheben (Rico 21.12. msg 1584455745733402796)
+function zumLesezeichen(msg) {
+  status(msg); const z = $("bmzeig"), b = $("bmbox");
+  z.textContent = msg; z.classList.remove("hide"); b.classList.add("zeig");
+  b.scrollIntoView({ block: "center", behavior: "smooth" });
+  clearTimeout(zumLesezeichen.t); zumLesezeichen.t = setTimeout(() => b.classList.remove("zeig"), 6000);
+}
 async function seiteHolen(roh) {
   const url = String(roh || "").trim(); if (!url) { $("url").focus(); return false; }
-  $("urlgo").disabled = true; status(T("urlLaedt"));
+  $("urlgo").disabled = true; $("bmzeig").classList.add("hide"); $("bmbox").classList.remove("zeig"); status(T("urlLaedt"));
   try {
     const r = await fetch(SEITE_API, { method: "POST", headers: { "Content-Type": "text/plain" }, credentials: "omit", cache: "no-store", body: JSON.stringify({ url }) });
     let d = null; try { d = await r.json(); } catch (e) {}
     if (!r.ok || !d || typeof d.html !== "string") {
       const c = "urlErr_" + ((d && d.error && d.error.code) || (r.status === 429 ? "rate_limited" : "fehler"));
+      if (c === "urlErr_gesperrt") { zumLesezeichen(T(c)); return false; }
       status(T(c) !== c ? T(c) : T("urlErr_fehler")); return false;
     }
     const doc = d.typ === "text" ? null : new DOMParser().parseFromString(d.html, "text/html");   // nur geparst, nie eingefuegt oder ausgefuehrt
     stopAll();
     S.web = !!doc; S.doc = extendToc(doc ? htmlToBlocks(doc) : parseTxt(d.html)); S.docKey = "pos:web:" + String(d.url || url).slice(0, 2000);
     render();
-    if ($("text").value.trim().length < 200) { status(T("urlWenig")); return false; }
+    if ($("text").value.trim().length < 200) { zumLesezeichen(T("urlWenig")); return false; }
     const title = (doc && doc.title && doc.title.trim()) || d.url || url;
     status(T("loaded", String(title).slice(0, 200)));
     $("start").click();
