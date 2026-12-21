@@ -601,6 +601,12 @@ function htmlToBlocks(doc) {
   const body = doc.body || doc.documentElement;
   const len = el => el.textContent.replace(/\s+/g, "").length;
   doc.querySelectorAll("script, style, noscript, template, svg, iframe, button, input, select, textarea, audio, video").forEach(e => e.remove());
+  // MediaWiki (Wikipedia u. a.): Sprachauswahl, "Aus Wikipedia ...", Reiter, Bearbeiten-Links gehoeren zum Seitenrahmen, stehen aber im <main>
+  const gen = doc.querySelector('meta[name="generator"]');
+  if ((gen && /^MediaWiki/i.test(gen.getAttribute("content") || "")) || (doc.body && doc.body.classList.contains("mediawiki")))
+    doc.querySelectorAll("#p-lang-btn, #p-lang, .mw-portlet-lang, .vector-page-titlebar .vector-dropdown, .vector-page-toolbar, .vector-column-end, "
+      + "#siteSub, #contentSub, #contentSub2, #mw-indicators, .mw-indicators, .mw-jump-link, .mw-editsection, #jump-to-nav, .printfooter, #catlinks, "
+      + ".vector-toc, #vector-toc-collapsed-button, .vector-sticky-header").forEach(e => e.remove());
   // Formulare weg, ausser die ganze Seite steckt in einem (alte ASP.NET-Seiten)
   const total0 = len(body) || 1;
   doc.querySelectorAll("form").forEach(e => { if (len(e) < 0.5 * total0) e.remove(); });
@@ -1188,7 +1194,7 @@ if (location.protocol === "https:") {
   $("appbar").classList.remove("hide");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (standalone) $("saveFile").classList.add("hide");
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=22")   /* Versionsanhang = C in sw.js, bei jedem Update beide hochzaehlen */.catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=23")   /* Versionsanhang = C in sw.js, bei jedem Update beide hochzaehlen */.catch(() => {});
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (ios && !standalone) $("iosHint").classList.remove("hide");
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("install").classList.remove("hide"); });
