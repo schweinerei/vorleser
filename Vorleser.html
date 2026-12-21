@@ -29,9 +29,9 @@
   button:disabled { opacity:.45; cursor:default; }
   .row { display:flex; gap:12px; flex-wrap:wrap; }
   .row > div { flex:1 1 220px; }
-  .vertr { margin-top:8px; padding:8px 10px; border-radius:8px; font-size:14px; line-height:1.4; }
-  .vertr.ok { color:var(--ok); border:1px solid var(--ok); }
-  .vertr.warn { color:var(--warn); border:1px solid var(--warn); }
+  .vertr { box-sizing:border-box; margin-top:8px; padding:8px 10px; border-radius:8px; border:1px solid; font-size:14px; line-height:1.4; min-height:calc(3 * 1.4em + 18px); display:flex; align-items:center; }
+  .vertr.ok { color:var(--ok); border-color:var(--ok); }
+  .vertr.warn { color:var(--warn); border-color:var(--warn); }
   #webblock { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
   #webblock h3 { font-size:16px; margin:0 0 4px; }
   #urlbox { margin:12px 0 0; }
@@ -157,8 +157,8 @@
       <div>
         <label for="voice" data-t="voice"></label>
         <select id="voice"></select>
-        <div class="small" id="lokalquelle" hidden></div>
         <div id="vertr" class="vertr" role="note"></div>
+        <div class="small" id="lokalquelle" hidden></div>
       </div>
       <div id="modelbox" class="hide">
         <label for="model" data-t="model"></label>
@@ -214,9 +214,9 @@ const S = { parts: [], audio: [], idx: 0, gen: 0, playing: false, paused: false,
 // ---------- Sprachen ----------
 const L = {
 de: {
-  vertrOk: "Vertraulich: Diese Stimme läuft offline auf deinem Gerät, dein Text verlässt es nicht.",
-  vertrWarn: "Achtung, nicht vertraulich: Mit diesem Dienst geht dein Text ins Netz. Vertraulich bleibt er nur mit der Stimme deines Geräts oder unserer besseren Stimme, beide offline.",
-  vertrWarnBrowser: "Achtung, nicht vertraulich: Das ist eine Online-Stimme des Browsers, dein Text geht an ihren Anbieter. Vertraulich bleibt er nur mit einer Stimme deines Geräts oder unserer besseren Stimme, beide offline.",
+  vertrOk: "Vertraulich: Diese Stimme läuft offline auf deinem Gerät. Dein Text verlässt es nicht und geht an keinen Dienst.",
+  vertrWarn: "Nicht vertraulich: Mit diesem Dienst geht dein Text ins Netz. Vertraulich bleibt er nur mit einer Offline‑Stimme.",
+  vertrWarnBrowser: "Nicht vertraulich: Diese Browserstimme ist online, dein Text geht an ihren Anbieter. Vertraulich nur mit einer Offline‑Stimme.",
   urlL: "Webadresse",
   urlPh: "Adresse einer Seite einfügen",
   urlGo: "Vorlesen",
@@ -271,9 +271,9 @@ de: {
   stopped: "Gestoppt. Beim nächsten Start geht es an derselben Stelle weiter.", confirmMp3: "Für die MP3 wird der ganze Text auf einmal erzeugt ({0}). Fortfahren?", genAll: "Erzeuge alle {0} Abschnitte für die MP3 ...", saving: "Alle Abschnitte fertig. Die MP3 wird gespeichert.", mp3name: "vorgelesen.mp3"
 },
 en: {
-  vertrOk: "Confidential: this voice runs offline on your device; your text never leaves it.",
-  vertrWarn: "Warning, not confidential: with this service your text goes online. It stays confidential only with your device's voice or our better voice, both offline.",
-  vertrWarnBrowser: "Warning, not confidential: this is an online voice of the browser; your text goes to its provider. It stays confidential only with a voice of your device or our better voice, both offline.",
+  vertrOk: "Confidential: this voice runs offline on your device. Your text never leaves it and goes to no service.",
+  vertrWarn: "Not confidential: with this service your text goes online. It stays confidential only with an offline voice.",
+  vertrWarnBrowser: "Not confidential: this browser voice is online; your text goes to its provider. Confidential only with an offline voice.",
   urlL: "Web address",
   urlPh: "Paste the address of a page",
   urlGo: "Read aloud",
@@ -328,9 +328,9 @@ en: {
   stopped: "Stopped. The next start continues at the same place.", confirmMp3: "For the MP3 the whole text is created at once ({0}). Continue?", genAll: "Creating all {0} sections for the MP3 ...", saving: "All sections ready. Saving the MP3.", mp3name: "read-aloud.mp3"
 },
 ru: {
-  vertrOk: "Конфиденциально: этот голос работает офлайн на вашем устройстве, текст его не покидает.",
-  vertrWarn: "Внимание, не конфиденциально: с этим сервисом ваш текст уходит в сеть. Конфиденциальным он остаётся только с голосом вашего устройства или нашим лучшим голосом, оба офлайн.",
-  vertrWarnBrowser: "Внимание, не конфиденциально: это онлайн-голос браузера, ваш текст уходит его поставщику. Конфиденциальным он остаётся только с голосом вашего устройства или нашим лучшим голосом, оба офлайн.",
+  vertrOk: "Конфиденциально: этот голос работает офлайн на вашем устройстве. Текст его не покидает и никуда не отправляется.",
+  vertrWarn: "Не конфиденциально: с этим сервисом ваш текст уходит в сеть. Конфиденциально только с офлайн‑голосом.",
+  vertrWarnBrowser: "Не конфиденциально: голос онлайн, текст уходит его поставщику. Конфиденциально только с офлайн‑голосом.",
   urlL: "Веб-адрес",
   urlPh: "Вставьте адрес страницы",
   urlGo: "Читать",
