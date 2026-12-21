@@ -32,7 +32,9 @@
   .vertr { margin-top:8px; padding:8px 10px; border-radius:8px; font-size:14px; line-height:1.4; }
   .vertr.ok { color:var(--ok); border:1px solid var(--ok); }
   .vertr.warn { color:var(--warn); border:1px solid var(--warn); }
-  #urlbox { margin:16px 0 0; }
+  #webblock { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
+  #webblock h3 { font-size:16px; margin:0 0 4px; }
+  #urlbox { margin:12px 0 0; }
   .urlzeile { display:flex; gap:8px; margin-top:6px; }
   .urlzeile input { flex:1 1 auto; min-width:0; font-size:16px; }
   #drop { border:2px dashed var(--line); border-radius:12px; padding:28px; text-align:center; color:var(--soft); cursor:pointer; }
@@ -78,17 +80,21 @@
     <h2 data-t="s1"></h2>
     <div id="drop"><span data-t="drop"></span><br><span class="small" data-t="dropNote"></span></div>
     <input type="file" id="file" accept=".pdf,.epub,.txt,.md,.markdown,.html,.htm,text/plain,text/html,application/pdf,application/epub+zip" class="hide">
-    <div id="bmbox" class="hide">
-      <a id="bookmarklet" class="btn bm" href="#" data-t="bmLink"></a>
-      <div class="small" data-t="bmNote"></div>
-    </div>
     <label for="text" data-t="textLabel"></label>
     <textarea id="text" data-tp="textPh"></textarea>
     <div class="small" id="count"></div>
-    <div id="urlbox" class="hide">
-      <label for="url" data-t="urlL"></label>
-      <div class="urlzeile"><input type="url" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" data-tp="urlPh"><button type="button" id="urlgo" data-t="urlGo"></button></div>
-      <div class="small" data-t="urlNote"></div>
+    <div id="webblock" class="hide">
+      <h3 data-t="webH"></h3>
+      <div class="small" data-t="webWann"></div>
+      <div id="urlbox" class="hide">
+        <label for="url" data-t="urlL"></label>
+        <div class="urlzeile"><input type="url" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" data-tp="urlPh"><button type="button" id="urlgo" data-t="urlGo"></button></div>
+        <div class="small" data-t="urlNote"></div>
+      </div>
+      <div id="bmbox" class="hide">
+        <a id="bookmarklet" class="btn bm" href="#" data-t="bmLink"></a>
+        <div class="small" data-t="bmNote"></div>
+      </div>
     </div>
   </section>
 
@@ -229,7 +235,7 @@ de: {
   title: "Vorleser",
   lead: "Zieh ein Dokument hier hinein und lass es dir mit der Stimme vorlesen, die du magst: Bücher, Aufsätze, Akten, Skripte. Alles läuft in diesem Browserfenster. Dein Text geht nur an den Stimmdienst, den du selbst auswählst, und an niemanden sonst.",
   s1: "1. Dokument", drop: "PDF, EPUB, HTML, TXT oder MD hier ablegen oder klicken", dropNote: "Eingescannte PDFs ohne Textebene lassen sich nicht vorlesen.",
-  bmLink: "Seite vorlesen", bmNote: "Zieh diesen Knopf in deine Lesezeichenleiste. Dann auf einer beliebigen Webseite das Lesezeichen anklicken, und der Vorleser öffnet sich mit ihrem Text. Auf dem Handy fügst du stattdessen unten die Webadresse ein.",
+  bmLink: "Seite vorlesen", bmNote: "Zieh diesen Knopf in deine Lesezeichenleiste. Dann auf einer beliebigen Webseite das Lesezeichen anklicken, und der Vorleser öffnet sich mit ihrem Text. Der Text kommt dabei direkt aus deinem Browser, nicht über unseren Server.", webH: "Webseite", webWann: "Am Handy: Adresse einfügen und tippen. Am Rechner, oder bei Seiten mit Login oder Bezahlschranke: das Lesezeichen darunter.",
   bmClick: "Hier nicht klicken: zieh den Knopf in deine Lesezeichenleiste.", webWait: "Warte auf den Text der Seite ...",
   s2web: "Bei Webseiten nicht vorlesen", f_nav: "Menü und Navigation", f_chrome: "Kopf- und Fußbereich der Seite", f_ad: "Werbung, Cookie- und Newsletter-Hinweise", f_comments: "Kommentare", f_links: "Linklisten",
   textLabel: "Text (du kannst ihn hier kürzen oder einfügen)", textPh: "Oder Text direkt einfügen ...", chars: "{0} Zeichen",
@@ -286,7 +292,7 @@ en: {
   title: "Reader",
   lead: "Drop a document in here and have it read to you in the voice you like: books, essays, case files, scripts. Everything runs in this browser window. Your text goes only to the voice service you choose yourself, and to nobody else.",
   s1: "1. Document", drop: "Drop a PDF, EPUB, HTML, TXT or MD here, or click", dropNote: "Scanned PDFs without a text layer cannot be read aloud.",
-  bmLink: "Read page aloud", bmNote: "Drag this button to your bookmarks bar. Then click the bookmark on any web page and the Reader opens with its text. On phones, paste the web address below instead.",
+  bmLink: "Read page aloud", bmNote: "Drag this button to your bookmarks bar. Then click the bookmark on any web page and the Reader opens with its text. The text comes straight from your browser, not through our server.", webH: "Web page", webWann: "On a phone: paste the address and tap. On a computer, or for pages behind a login or paywall: use the bookmark below.",
   bmClick: "Don't click it here: drag the button to your bookmarks bar.", webWait: "Waiting for the page text ...",
   s2web: "On web pages, do not read", f_nav: "Menus and navigation", f_chrome: "Page header and footer", f_ad: "Ads, cookie and newsletter notices", f_comments: "Comments", f_links: "Link lists",
   textLabel: "Text (you can shorten it or paste here)", textPh: "Or paste text directly ...", chars: "{0} characters",
@@ -343,7 +349,7 @@ ru: {
   title: "Чтец",
   lead: "Перетащите сюда документ и слушайте его голосом, который вам нравится: книги, статьи, деловые бумаги, сценарии. Всё работает в этом окне браузера. Текст уходит только в выбранный вами голосовой сервис и больше никуда.",
   s1: "1. Документ", drop: "Перетащите сюда PDF, EPUB, HTML, TXT или MD или нажмите", dropNote: "Отсканированные PDF без текстового слоя прочитать нельзя.",
-  bmLink: "Прочитать страницу", bmNote: "Перетащите эту кнопку на панель закладок. Затем на любой веб-странице нажмите на закладку, и Чтец откроется с её текстом. На телефоне вместо этого вставьте веб-адрес ниже.",
+  bmLink: "Прочитать страницу", bmNote: "Перетащите эту кнопку на панель закладок. Затем на любой веб-странице нажмите на закладку, и Чтец откроется с её текстом. Текст при этом идёт прямо из вашего браузера, а не через наш сервер.", webH: "Веб-страница", webWann: "На телефоне: вставьте адрес и нажмите. На компьютере или для страниц со входом или платным доступом: закладка ниже.",
   bmClick: "Здесь нажимать не нужно: перетащите кнопку на панель закладок.", webWait: "Жду текст страницы ...",
   s2web: "На веб-страницах не читать", f_nav: "Меню и навигация", f_chrome: "Шапка и подвал страницы", f_ad: "Реклама, уведомления о cookie и рассылке", f_comments: "Комментарии", f_links: "Списки ссылок",
   textLabel: "Текст (здесь его можно сократить или вставить)", textPh: "Или вставьте текст напрямую ...", chars: "{0} знаков",
@@ -1175,7 +1181,7 @@ if (location.protocol === "https:") {
   LANG = L[lg] ? lg : "de";
   onProvider(); applyLang(LANG); fillBrowserVoices(); vertrHinweis();
   // Lesezeichen nur, wenn die Seite ueber http(s) erreichbar ist (eine gespeicherte Datei kann eine Webseite nicht oeffnen)
-  if (/^https?:$/.test(location.protocol)) $("bmbox").classList.remove("hide");
+  if (/^https?:$/.test(location.protocol)) { $("webblock").classList.remove("hide"); $("bmbox").classList.remove("hide"); }
   if (/^https?:$/.test(location.protocol)) {
     $("urlbox").classList.remove("hide");
     // Teilen-Ziel der installierten App (?seite=, ?seitetext=): Adresse uebernehmen, Vorlesen startet erst nach Tippen
