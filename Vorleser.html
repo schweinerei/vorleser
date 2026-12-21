@@ -29,7 +29,7 @@
   button:disabled { opacity:.45; cursor:default; }
   .row { display:flex; gap:12px; flex-wrap:wrap; }
   .row > div { flex:1 1 220px; }
-  .vertr { box-sizing:border-box; margin-top:8px; padding:8px 10px; border-radius:8px; border:1px solid; font-size:14px; line-height:1.4; min-height:calc(3 * 1.4em + 18px); display:flex; align-items:center; }
+  .vertr { box-sizing:border-box; margin-top:8px; padding:8px 10px; border-radius:8px; border:1px solid; font-size:14px; line-height:1.4; min-height:calc(3 * 1.4em + 18px); display:flex; align-items:center; width:100%; }
   .vertr.ok { color:var(--ok); border-color:var(--ok); }
   .vertr.warn { color:var(--warn); border-color:var(--warn); }
   #webblock { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
@@ -65,7 +65,7 @@
   .hide { display:none !important; }
   a { color:var(--accent); }
   #howbox { margin:0 0 16px; }
-  #howbox > summary.howlink { list-style:none; cursor:pointer; display:inline-block; color:var(--soft); font-size:14px; text-decoration:underline; padding:4px 0; margin-bottom:10px; }
+  #howbox > summary.howlink { list-style:none; cursor:pointer; display:inline-flex; align-items:center; min-height:48px; color:var(--text); font-size:18px; font-weight:600; text-decoration:underline; text-underline-offset:3px; padding:4px 0; margin-bottom:10px; }
   #howbox > summary.howlink::-webkit-details-marker { display:none; }
   #howbox > summary.howlink:hover, #howbox[open] > summary.howlink { color:var(--text); }
   footer { color:var(--soft); font-size:13px; text-align:center; margin-top:28px; }
@@ -157,17 +157,13 @@
     </div>
     <label class="check hide" id="rememberRow"><input type="checkbox" id="remember"> <span data-t="remember"></span></label>
     <div class="small hide" id="keyhelp"></div>
-    <div class="row">
-      <div>
-        <label for="voice" data-t="voice"></label>
-        <select id="voice"></select>
-        <div id="vertr" class="vertr" role="note"></div>
-        <div class="small" id="lokalquelle" hidden></div>
-      </div>
-      <div id="modelbox" class="hide">
-        <label for="model" data-t="model"></label>
-        <select id="model"></select>
-      </div>
+    <label for="voice" data-t="voice"></label>
+    <select id="voice"></select>
+    <div id="vertr" class="vertr" role="note"></div>
+    <div class="small" id="lokalquelle" hidden></div>
+    <div id="modelbox" class="hide">
+      <label for="model" data-t="model"></label>
+      <select id="model"></select>
     </div>
     <button class="sec hide" id="loadVoices" data-t="loadVoices"></button>
     <div id="instrbox" class="hide">
@@ -396,6 +392,7 @@ function applyLang(lg) {
   LANG = L[lg] ? lg : "de"; document.documentElement.lang = LANG; localStorage.setItem("vorleser:lang", LANG);
   document.title = T("title");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
+  try { vertrHinweis(); } catch (e) {}
   document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = T(el.dataset.tp));
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
   // Startseiten-Link nimmt die gewaehlte Sprache mit (Startseite liest ?sprache=de|en|ru).
@@ -763,6 +760,14 @@ addEventListener("message", e => {
 });
 
 // Vertraulich-Hinweis unter der Stimmwahl (Rico 21.12. 06:43): offline = Bestaetigung, online = Warnung
+function vertrHoehe() {
+  const el = $("vertr"); if (!el || !el.offsetWidth) return;
+  const m = el.cloneNode(false); m.removeAttribute("id"); m.style.cssText = "position:absolute;visibility:hidden;left:-9999px;min-height:0;width:" + el.offsetWidth + "px";
+  document.body.appendChild(m); let h = 0;
+  for (const k of ["vertrOk", "vertrWarn", "vertrWarnBrowser"]) { m.textContent = T(k); h = Math.max(h, m.offsetHeight); }
+  m.remove(); el.style.minHeight = h + "px";
+}
+addEventListener("resize", () => { clearTimeout(vertrHoehe.t); vertrHoehe.t = setTimeout(vertrHoehe, 100); });
 function vertrHinweis() {
   const el = $("vertr"); if (!el) return;
   const p = $("provider").value; let ok, warn = "vertrWarn";
@@ -772,6 +777,7 @@ function vertrHinweis() {
     ok = !v || v.localService !== false; warn = "vertrWarnBrowser";
   } else ok = false;
   el.textContent = T(ok ? "vertrOk" : warn); el.className = "vertr " + (ok ? "ok" : "warn");
+  vertrHoehe();
 }
 $("provider").addEventListener("change", () => setTimeout(vertrHinweis, 0));
 $("voice").addEventListener("change", vertrHinweis);
@@ -1182,7 +1188,7 @@ if (location.protocol === "https:") {
   $("appbar").classList.remove("hide");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (standalone) $("saveFile").classList.add("hide");
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=21")   /* Versionsanhang = C in sw.js, bei jedem Update beide hochzaehlen */.catch(() => {});
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (ios && !standalone) $("iosHint").classList.remove("hide");
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("install").classList.remove("hide"); });
