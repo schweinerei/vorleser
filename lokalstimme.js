@@ -142,7 +142,7 @@
       var namen = sp ? dateien(sp).slice(LAUFZEIT.length) : null;
       if (!namen) return g.caches['delete'](CACHE);
       return Promise.all(namen.map(function (d) { return c['delete'](BASIS + d.n); }));
-    }).then(function () { var v = sp && ref(sp); if (v) geladen[v.id] = false; else geladen = {}; stimmen = {}; });
+    }).then(function () { var v = sp && ref(sp); if (v) geladen[v.id] = false; else geladen = {}; stimmen = {}; if (wk) wk.postMessage({ t: 'vergiss' }); });
   }
 
   function ausSpeicher(name) {
@@ -262,6 +262,116 @@
     });
   }
 
+  // ---------- Rechnen im eigenen Faden (Web Worker) ----------
+  // Die Stimme rechnet nicht auf der Seite selbst, sonst stockt die Seite bis zur Browsermeldung "Seite reagiert nicht"
+  // (Rico 21.12.). Der Worker laedt dieselben Skripte und Dateien aus dem Browser-Speicher. Laesst der Browser keinen
+  // Worker zu oder scheitert der erste Auftrag darin, rechnet die Seite wie bisher selbst (gleiche Funktionen phoneme/rechne).
+  function wkHaupt() {
+    var lz = null, sitzungen = {}, SKRIPTE_W = null;
+    function ausSpeicherW(n) {
+      return caches.open(CACHE).then(function (c) { return c.match(BASIS + n); }).then(function (r) {
+        if (!r) throw new Error('nicht im Speicher: ' + n);
+        return r;
+      });
+    }
+    function laufzeitW() {
+      if (lz) return lz;
+      lz = Promise.resolve().then(function () {
+        importScripts(SKRIPTE_W + 'ort.wasm.min.js?v=1', SKRIPTE_W + 'piper_phonemize.js?v=1');
+        var orig = self.fetch;
+        self.fetch = function (eingabe, opt) {
+          var url = typeof eingabe === 'string' ? eingabe : (eingabe && eingabe.url) || '';
+          if (url.indexOf(BASIS) === 0) {
+            return caches.open(CACHE).then(function (c) { return c.match(url.replace(/[?#].*$/, '')); })
+              .then(function (r) { return r || orig.call(self, eingabe, opt); });
+          }
+          return orig.call(self, eingabe, opt);
+        };
+        var ort = self.ort;
+        ort.env.wasm.numThreads = 1; ort.env.wasm.simd = true; ort.env.wasm.proxy = false; ort.env.wasm.wasmPaths = BASIS;
+        return Promise.all([ausSpeicherW('piper_phonemize.wasm'), ausSpeicherW('piper_phonemize.data')]);
+      }).then(function (rs) { return Promise.all([rs[0].arrayBuffer(), rs[1].arrayBuffer()]); })
+        .then(function (bufs) { return WebAssembly.compile(bufs[0]).then(function (m) { return { ort: self.ort, phonModul: m, phonDaten: bufs[1] }; }); });
+      lz['catch'](function () { lz = null; });
+      return lz;
+    }
+    function sitzungW(id) {
+      if (sitzungen[id]) return sitzungen[id];
+      sitzungen[id] = laufzeitW().then(function (l) {
+        return Promise.all([ausSpeicherW(id + '.onnx.json').then(function (r) { return r.json(); }),
+          ausSpeicherW(id + '.int8.onnx').then(function (r) { return r.arrayBuffer(); })]).then(function (x) {
+          return l.ort.InferenceSession.create(new Uint8Array(x[1]), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' })
+            .then(function (s) { return { lz: l, sitzung: s, cfg: x[0] }; });
+        });
+      });
+      sitzungen[id]['catch'](function () { delete sitzungen[id]; });
+      return sitzungen[id];
+    }
+    // Auftraege der Reihe nach (ein Faden; ein neuer Auftrag wartet auf den vorigen)
+    var kette = Promise.resolve();
+    self.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.t === 'init') { BASIS = m.basis; CACHE = m.cache; SKRIPTE_W = m.skript; return; }
+      if (m.t === 'vergiss') { sitzungen = {}; return; }
+      kette = kette.then(function () {
+        return sitzungW(m.id).then(function (st) {
+          if (m.t === 'vorbereiten') { self.postMessage({ n: m.n, ok: true }); return; }
+          return rechne(st, m.text, m.tempo).then(function (r) { self.postMessage({ n: m.n, pcm: r.pcm.buffer, rate: r.rate }, [r.pcm.buffer]); });
+        })['catch'](function (x) { self.postMessage({ n: m.n, fehler: String((x && x.message) || x) }); });
+      });
+    };
+  }
+  var wk = null, wkAus = false, wkTraegt = false, wkNr = 0, wkOffen = {};
+  function wkAbschalten() {
+    wkAus = true;
+    try { if (wk) wk.terminate(); } catch (e) {}
+    wk = null;
+    var o = wkOffen; wkOffen = {};
+    Object.keys(o).forEach(function (k) { o[k].weg(); });
+  }
+  function worker() {
+    if (wkAus) return null;
+    if (wk) return wk;
+    try {
+      if (!g.Worker || !g.Blob || !g.URL || !g.URL.createObjectURL) { wkAus = true; return null; }
+      var src = '"use strict";var g=self,BASIS,CACHE;\n' + phoneme.toString() + '\n' + rechne.toString() + '\n(' + wkHaupt.toString() + ')();\n';
+      var url = g.URL.createObjectURL(new g.Blob([src], { type: 'text/javascript' }));
+      wk = new g.Worker(url);
+      wk.onmessage = function (e) {
+        var d = e.data || {}, o = wkOffen[d.n];
+        if (!o) return;
+        delete wkOffen[d.n];
+        if (d.fehler) { if (!wkTraegt && !/nicht im Speicher/.test(d.fehler)) { wkAbschalten(); o.weg(); return; } o.nein(new Error(d.fehler)); return; }
+        wkTraegt = true;
+        o.ok(d.pcm ? { pcm: new Float32Array(d.pcm), rate: d.rate } : true);
+      };
+      wk.onerror = function (e) { try { e.preventDefault(); } catch (x) {} wkAbschalten(); };
+      wk.postMessage({ t: 'init', basis: BASIS, cache: CACHE, skript: SKRIPT_BASIS });
+      return wk;
+    } catch (e) { wkAbschalten(); return null; }
+  }
+  // Auftrag an den Worker; faellt er aus, uebernimmt die Seite (ersatz)
+  function imWorker(nachricht, ersatz) {
+    var w = worker();
+    if (!w) return ersatz();
+    return new Promise(function (ok, nein) {
+      var n = ++wkNr;
+      wkOffen[n] = { ok: ok, nein: nein, weg: function () { ersatz().then(ok, nein); } };
+      nachricht.n = n;
+      w.postMessage(nachricht);
+    });
+  }
+  function vorbereitet(sp) {
+    var s = ref(sp);
+    if (!s) return Promise.reject(new Error('Stimme fehlt: ' + sp));
+    return imWorker({ t: 'vorbereiten', id: s.id }, function () { return stimme(sp).then(function () { return true; }); });
+  }
+  function rechneSatz(sp, text, tempo) {
+    var s = ref(sp);
+    if (!s) return Promise.reject(new Error('Stimme fehlt: ' + sp));
+    return imWorker({ t: 'rechne', id: s.id, text: text, tempo: tempo || 1 }, function () { return stimme(sp).then(function (st) { return rechne(st, text, tempo); }); });
+  }
+
   // Satzweise teilen (Handy: kurzer Start, Rechnen laeuft waehrend des Abspielens weiter)
   function saetze(text, max) {
     max = max || 220;
@@ -317,7 +427,7 @@
       if (mess.erster_ton_ms == null) { mess.erster_ton_ms = Math.round((g.performance ? g.performance.now() : Date.now()) - t0 + (ab - jetzt) * 1000); if (opt.onStart) opt.onStart(mess); }
       mess.audio_s += buf.duration;
     }
-    stimme(sp).then(function (st) {
+    vorbereitet(sp).then(function () {
       var i = 0;
       function weiter() {
         if (meins !== lauf) return;
@@ -325,7 +435,7 @@
         // Puffer: hoechstens ~12 s voraus rechnen, dann warten (Handy-Speicher)
         if (naechsteZeit - ctx.currentTime > 12) { g.setTimeout(weiter, 400); return; }
         var a = g.performance ? g.performance.now() : Date.now(), nr = i++;
-        rechne(st, teile[nr], opt.tempo).then(function (r) {
+        rechneSatz(sp, teile[nr], opt.tempo).then(function (r) {
           mess.rechen_ms += (g.performance ? g.performance.now() : Date.now()) - a;
           if (opt.onSatz) try { opt.onSatz(nr, teile.length); } catch (e) {}
           spiele(r.pcm, r.rate);
@@ -339,9 +449,9 @@
 
   // Ganzen Text zu WAV rechnen (Test, Download) ohne Abspielen
   function alsWav(text, sp, tempo) {
-    return stimme(sp).then(function (st) {
+    return vorbereitet(sp).then(function () {
       var teile = saetze(text), pcm = [], rate = 22050;
-      return teile.reduce(function (p, t) { return p.then(function () { return rechne(st, t, tempo).then(function (r) { pcm.push(r.pcm); rate = r.rate; }); }); }, Promise.resolve())
+      return teile.reduce(function (p, t) { return p.then(function () { return rechneSatz(sp, t, tempo).then(function (r) { pcm.push(r.pcm); rate = r.rate; }); }); }, Promise.resolve())
         .then(function () {
           var n = pcm.reduce(function (a, b) { return a + b.length; }, 0), dv = new DataView(new ArrayBuffer(44 + n * 2)), o = 44;
           function s(off, str) { for (var i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i)); }
@@ -361,7 +471,8 @@
     stimmenVon: stimmenVon, waehle: waehle, gewaehlt: gewaehlt, ref: ref,
     freischaltung: freischaltung, freigeschaltet: freigeschaltet,
     groesse: groesse, pruefeSpeicher: pruefeSpeicher, bereit: bereit, lade: lade, vergiss: vergiss,
-    vorbereiten: function (sp) { return stimme(sp).then(function () { return true; }); },
+    vorbereiten: vorbereitet,
+    imHintergrund: function () { return !!wk && !wkAus; },
     sprich: sprich, stopp: stopp, alsWav: alsWav, saetze: saetze
   };
 })(window);
