@@ -64,6 +64,10 @@
   audio { width:100%; margin-top:12px; }
   .hide { display:none !important; }
   a { color:var(--accent); }
+  #howbox { margin:0 0 16px; }
+  #howbox > summary.howlink { list-style:none; cursor:pointer; display:inline-block; color:var(--soft); font-size:14px; text-decoration:underline; padding:4px 0; margin-bottom:10px; }
+  #howbox > summary.howlink::-webkit-details-marker { display:none; }
+  #howbox > summary.howlink:hover, #howbox[open] > summary.howlink { color:var(--text); }
   footer { color:var(--soft); font-size:13px; text-align:center; margin-top:28px; }
 </style>
 </head>
@@ -188,14 +192,16 @@
     <ul id="parts"></ul>
   </section>
 
-  <section>
-    <h2 data-t="howTitle"></h2>
-    <p data-t="howVertraulich"></p>
-    <p class="small" data-t="howUrl"></p>
-    <p class="small" data-t="how"></p>
-    <p class="small" data-t="howLokal"></p>
-    <p class="small" data-t="privacy"></p>
-  </section>
+  <details id="howbox">
+    <summary class="howlink" data-t="howTitle"></summary>
+    <section>
+      <p data-t="howVertraulich"></p>
+      <p class="small" data-t="howUrl"></p>
+      <p class="small" data-t="how"></p>
+      <p class="small" data-t="howLokal"></p>
+      <p class="small" data-t="privacy"></p>
+    </section>
+  </details>
 
   <footer><span data-t="gift"></span> <a id="homeLink" href="https://schweinerei.xyz" target="_blank" rel="noopener">schweinerei.xyz</a><br><a data-t="opensrc" href="https://github.com/schweinerei/vorleser" target="_blank" rel="noopener"></a> · <a data-t="lizenzen" href="https://media.schweinerei.xyz/stimme/v1/LIZENZEN.txt?v=20261221" target="_blank" rel="noopener"></a></footer>
 </main>
@@ -789,6 +795,10 @@ function audioFreigeben() {
   } catch (e) {}
 }
 // Adressfeld scheitert an Login/Bezahlschranke/zu wenig Text: Meldung direkt beim Lesezeichen, dorthin springen und hervorheben (Rico 21.12. msg 1584455745733402796)
+// "So geht es" ist zugeklappt; oeffnen per Link, per Adresse #so-geht-es oder #how, oder aus dem Code (oeffneHow)
+function oeffneHow() { const d = $("howbox"); if (!d) return; d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); }
+if (/^#(so-geht-es|how|kak)$/.test(location.hash)) setTimeout(oeffneHow, 300);
+addEventListener("hashchange", () => { if (/^#(so-geht-es|how|kak)$/.test(location.hash)) oeffneHow(); });
 function zumLesezeichen(msg) {
   status(msg); const z = $("bmzeig"), b = $("bmbox");
   z.textContent = msg; z.classList.remove("hide"); b.classList.add("zeig");
