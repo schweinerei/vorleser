@@ -161,6 +161,7 @@
     <select id="voice"></select>
     <div id="vertr" class="vertr" role="note"></div>
     <div class="small" id="lokalquelle" hidden></div>
+    <div class="small" id="lokalchat" hidden><a href="https://schweinerei.xyz/chat/" target="_blank" rel="noopener" data-t="lokalChat"></a></div>
     <div id="modelbox" class="hide">
       <label for="model" data-t="model"></label>
       <select id="model"></select>
@@ -247,7 +248,7 @@ de: {
   s2: "2. Nicht vorlesen", s2note: "Was angehakt ist, wird übersprungen. Ändern der Haken baut den Text oben neu auf.",
   f_hf: "Seitenzahlen, Kopf- und Fußzeilen", f_table: "Tabellen", f_foot: "Fußnoten und Anmerkungen", f_caption: "Bild- und Tabellenunterschriften",
   f_toc: "Inhaltsverzeichnis", f_url: "Webadressen und E-Mail-Adressen", f_cite: "Quellen in Klammern, z. B. (Müller 2019, S. 12)", f_biblio: "Literaturverzeichnis am Ende",
-  s3: "3. Stimme", provider: "Stimmdienst", p_browser: "Browserstimme (kostenlos, ohne Key)", p_eleven: "ElevenLabs (eigener Key)", p_openai: "OpenAI (eigener Key)", p_lokal: "Bessere Stimme (offline)", costLokal: "Bessere Stimme: einmal laden ({0} MB), danach ohne Netz und ohne Kosten pro Zeichen.", lokalLaedt: "Stimme lädt: {0} %", lokalBereit: "Stimme bereit, liest ohne Netz.", lokalCodeL: "Code für die bessere Stimme", lokalFreiK: "Freischalten", lokalFreiH: "Freischaltcode aus dem Kauf, Code der Geschenkkarte oder Kaufnummer (txn_…) aus dem Beleg eingeben. Einmal eingeben, danach liest die Stimme auch ohne Netz.", lokalKauf: "Noch keinen Code? Bessere Stimme kaufen (10 €)", lizenzen: "Lizenzen und Quelltext der Stimme", lokalFreiE: "Dieser Kauf wurde erstattet, die Stimme ist daher nicht freigeschaltet.", lokalFreiK2: "Die Kasse ist gerade geschlossen. Bitte später noch einmal versuchen.", lokalFreiP: "Code wird geprüft …", lokalFreiOk: "Freigeschaltet. Die bessere Stimme steht dir jetzt zur Verfügung.", lokalFreiU: "Diesen Code kennen wir nicht, oder er gilt nicht für die bessere Stimme.", lokalFreiL: "Mit diesem Code wurde die Stimme schon auf fünf Geräten freigeschaltet.", lokalFreiF: "Der Code konnte gerade nicht geprüft werden. Bitte versuche es gleich noch einmal (dafür braucht es einmal Netz).", needLokal: "Bitte zuerst den Code für die bessere Stimme eingeben.", g_m: "Männerstimme", g_w: "Frauenstimme", lokalQuelle: "Stimme {0}: {1}",
+  s3: "3. Stimme", provider: "Stimmdienst", p_browser: "Browserstimme (kostenlos, ohne Key)", p_eleven: "ElevenLabs (eigener Key)", p_openai: "OpenAI (eigener Key)", p_lokal: "Bessere Stimme (offline)", costLokal: "Bessere Stimme: einmal laden ({0} MB), danach ohne Netz und ohne Kosten pro Zeichen.", lokalLaedt: "Stimme lädt: {0} %", lokalBereit: "Stimme bereit, liest ohne Netz.", lokalCodeL: "Code für die bessere Stimme", lokalFreiK: "Freischalten", lokalFreiH: "Freischaltcode aus dem Kauf, Code der Geschenkkarte oder Kaufnummer (txn_…) aus dem Beleg eingeben. Einmal eingeben, danach liest die Stimme auch ohne Netz.", lokalKauf: "Noch keinen Code? Bessere Stimme kaufen (10 €)", lokalChat: "Bessere Stimme auch im Chat der Enzyklopedia benutzen", lizenzen: "Lizenzen und Quelltext der Stimme", lokalFreiE: "Dieser Kauf wurde erstattet, die Stimme ist daher nicht freigeschaltet.", lokalFreiK2: "Die Kasse ist gerade geschlossen. Bitte später noch einmal versuchen.", lokalFreiP: "Code wird geprüft …", lokalFreiOk: "Freigeschaltet. Die bessere Stimme steht dir jetzt zur Verfügung.", lokalFreiU: "Diesen Code kennen wir nicht, oder er gilt nicht für die bessere Stimme.", lokalFreiL: "Mit diesem Code wurde die Stimme schon auf fünf Geräten freigeschaltet.", lokalFreiF: "Der Code konnte gerade nicht geprüft werden. Bitte versuche es gleich noch einmal (dafür braucht es einmal Netz).", needLokal: "Bitte zuerst den Code für die bessere Stimme eingeben.", g_m: "Männerstimme", g_w: "Frauenstimme", lokalQuelle: "Stimme {0}: {1}",
   key: "Dein API-Key", keyPh: "Key einfügen", remember: "Key in diesem Browser merken (nur auf diesem Gerät gespeichert)",
   voice: "Stimme", model: "Modell", loadVoices: "Meine Stimmen laden", instr: "Sprechweise (optional)", instrPh: "z. B. ruhig, sachlich, wie ein Hörbuchsprecher", rate: "Tempo:",
   helpEleven: 'Key unter <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io &rarr; API Keys</a>. Der Key braucht die Rechte "Text to Speech" und "Voices: Read".',
@@ -304,7 +305,7 @@ en: {
   s2: "2. Do not read", s2note: "Ticked items are skipped. Changing a tick rebuilds the text above.",
   f_hf: "Page numbers, headers and footers", f_table: "Tables", f_foot: "Footnotes and notes", f_caption: "Figure and table captions",
   f_toc: "Table of contents", f_url: "Web and e-mail addresses", f_cite: "Sources in brackets, e.g. (Miller 2019, p. 12)", f_biblio: "Bibliography at the end",
-  s3: "3. Voice", provider: "Voice service", p_browser: "Browser voice (free, no key)", p_eleven: "ElevenLabs (your own key)", p_openai: "OpenAI (your own key)", p_lokal: "Better voice (offline)", costLokal: "Better voice: load once ({0} MB), then no network and no cost per character.", lokalLaedt: "Voice loading: {0} %", lokalBereit: "Voice ready, reads without network.", lokalCodeL: "Code for the better voice", lokalFreiK: "Unlock", lokalFreiH: "Enter the unlock code from your purchase, your gift card code or the transaction number (txn_…) from your receipt. Enter it once, then the voice reads without network too.", lokalKauf: "No code yet? Buy the better voice (€10)", lizenzen: "Licences and source code of the voice", lokalFreiE: "This purchase was refunded, so the voice is not unlocked.", lokalFreiK2: "The checkout is closed right now. Please try again later.", lokalFreiP: "Checking code …", lokalFreiOk: "Unlocked. The better voice is ready for you now.", lokalFreiU: "We do not know this code, or it does not include the better voice.", lokalFreiL: "This code has already unlocked the voice on five devices.", lokalFreiF: "The code could not be checked right now. Please try again in a moment (this needs the network once).", needLokal: "Please enter the code for the better voice first.", g_m: "male voice", g_w: "female voice", lokalQuelle: "Voice {0}: {1}",
+  s3: "3. Voice", provider: "Voice service", p_browser: "Browser voice (free, no key)", p_eleven: "ElevenLabs (your own key)", p_openai: "OpenAI (your own key)", p_lokal: "Better voice (offline)", costLokal: "Better voice: load once ({0} MB), then no network and no cost per character.", lokalLaedt: "Voice loading: {0} %", lokalBereit: "Voice ready, reads without network.", lokalCodeL: "Code for the better voice", lokalFreiK: "Unlock", lokalFreiH: "Enter the unlock code from your purchase, your gift card code or the transaction number (txn_…) from your receipt. Enter it once, then the voice reads without network too.", lokalKauf: "No code yet? Buy the better voice (€10)", lokalChat: "Use the better voice in the Enzyklopedia chat too", lizenzen: "Licences and source code of the voice", lokalFreiE: "This purchase was refunded, so the voice is not unlocked.", lokalFreiK2: "The checkout is closed right now. Please try again later.", lokalFreiP: "Checking code …", lokalFreiOk: "Unlocked. The better voice is ready for you now.", lokalFreiU: "We do not know this code, or it does not include the better voice.", lokalFreiL: "This code has already unlocked the voice on five devices.", lokalFreiF: "The code could not be checked right now. Please try again in a moment (this needs the network once).", needLokal: "Please enter the code for the better voice first.", g_m: "male voice", g_w: "female voice", lokalQuelle: "Voice {0}: {1}",
   key: "Your API key", keyPh: "Paste key", remember: "Remember the key in this browser (stored on this device only)",
   voice: "Voice", model: "Model", loadVoices: "Load my voices", instr: "Speaking style (optional)", instrPh: "e.g. calm, factual, like an audiobook narrator", rate: "Speed:",
   helpEleven: 'Get a key at <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io &rarr; API Keys</a>. It needs the permissions "Text to Speech" and "Voices: Read".',
@@ -361,7 +362,7 @@ ru: {
   s2: "2. Не читать", s2note: "Отмеченное пропускается. При изменении отметок текст выше собирается заново.",
   f_hf: "Номера страниц, колонтитулы", f_table: "Таблицы", f_foot: "Сноски и примечания", f_caption: "Подписи к рисункам и таблицам",
   f_toc: "Оглавление", f_url: "Веб-адреса и адреса e-mail", f_cite: "Ссылки в скобках, напр. (Иванов 2019, с. 12)", f_biblio: "Список литературы в конце",
-  s3: "3. Голос", provider: "Голосовой сервис", p_browser: "Голос браузера (бесплатно, без ключа)", p_eleven: "ElevenLabs (свой ключ)", p_openai: "OpenAI (свой ключ)", p_lokal: "Лучший голос (офлайн)", costLokal: "Лучший голос: загрузить один раз ({0} МБ), затем без сети и без оплаты за символы.", lokalLaedt: "Голос загружается: {0} %", lokalBereit: "Голос готов, читает без сети.", lokalCodeL: "Код для лучшего голоса", lokalFreiK: "Активировать", lokalFreiH: "Введите код активации из покупки, код подарочной карты или номер транзакции (txn_…) из чека. Один раз — и голос читает без сети.", lokalKauf: "Нет кода? Купить лучший голос (10 €)", lizenzen: "Лицензии и исходный код голоса", lokalFreiE: "Эта покупка была возвращена, поэтому голос не активирован.", lokalFreiK2: "Касса сейчас закрыта. Попробуйте позже.", lokalFreiP: "Проверяем код …", lokalFreiOk: "Готово. Лучший голос теперь доступен.", lokalFreiU: "Такой код нам неизвестен или он не включает лучший голос.", lokalFreiL: "С этим кодом голос уже активирован на пяти устройствах.", lokalFreiF: "Сейчас не удалось проверить код. Попробуйте ещё раз чуть позже (для этого нужна сеть один раз).", needLokal: "Сначала введите код для лучшего голоса.", g_m: "мужской голос", g_w: "женский голос", lokalQuelle: "Голос {0}: {1}",
+  s3: "3. Голос", provider: "Голосовой сервис", p_browser: "Голос браузера (бесплатно, без ключа)", p_eleven: "ElevenLabs (свой ключ)", p_openai: "OpenAI (свой ключ)", p_lokal: "Лучший голос (офлайн)", costLokal: "Лучший голос: загрузить один раз ({0} МБ), затем без сети и без оплаты за символы.", lokalLaedt: "Голос загружается: {0} %", lokalBereit: "Голос готов, читает без сети.", lokalCodeL: "Код для лучшего голоса", lokalFreiK: "Активировать", lokalFreiH: "Введите код активации из покупки, код подарочной карты или номер транзакции (txn_…) из чека. Один раз — и голос читает без сети.", lokalKauf: "Нет кода? Купить лучший голос (10 €)", lokalChat: "Использовать лучший голос и в чате Энциклопедии", lizenzen: "Лицензии и исходный код голоса", lokalFreiE: "Эта покупка была возвращена, поэтому голос не активирован.", lokalFreiK2: "Касса сейчас закрыта. Попробуйте позже.", lokalFreiP: "Проверяем код …", lokalFreiOk: "Готово. Лучший голос теперь доступен.", lokalFreiU: "Такой код нам неизвестен или он не включает лучший голос.", lokalFreiL: "С этим кодом голос уже активирован на пяти устройствах.", lokalFreiF: "Сейчас не удалось проверить код. Попробуйте ещё раз чуть позже (для этого нужна сеть один раз).", needLokal: "Сначала введите код для лучшего голоса.", g_m: "мужской голос", g_w: "женский голос", lokalQuelle: "Голос {0}: {1}",
   key: "Ваш API-ключ", keyPh: "Вставьте ключ", remember: "Запомнить ключ в этом браузере (хранится только на этом устройстве)",
   voice: "Голос", model: "Модель", loadVoices: "Загрузить мои голоса", instr: "Манера речи (необязательно)", instrPh: "напр. спокойно, по-деловому, как диктор аудиокниги", rate: "Темп:",
   helpEleven: 'Ключ: <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io &rarr; API Keys</a>. Нужны права "Text to Speech" и "Voices: Read".',
@@ -905,11 +906,28 @@ async function lizenzSetzen(code) {
 }
 if (LS()) { const testSeite = !!document.querySelector('meta[name="lokalstimme-test"]'); LS().freischaltung(() => testSeite || lizenzOk || localStorage.getItem(LS_FREI_KEY) === "1"); }
 const lokalFrei = () => !!(LS() && LS().freigeschaltet());
+// Der Kauf gilt auch im Chat auf schweinerei.xyz: der Freischaltcode geht nur dorthin und nur hinter # (nie an einen Server),
+// der Chat nimmt ihn sofort wieder aus der Adresse. Der Verweis selbst traegt den Code nicht sichtbar.
+const CHAT = "https://schweinerei.xyz/chat/";
+$("lokalchat").firstElementChild.addEventListener("click", e => {
+  const c = localStorage.getItem(LS_LIZENZ_KEY); if (!lizenzOk || !c) return;
+  e.preventDefault(); window.open(CHAT + "?sprache=" + LANG + "#lizenz=" + encodeURIComponent(c), "_blank", "noopener");
+});
+// Vom Chat gerufen (#an-chat=<Adresszusatz des Chats>): Code pruefen und gleich zurueck, ohne Kauf mit #stimme=keine
+async function anChat() {
+  const m = /^#an-chat=([^&]*)$/.exec(location.hash); if (!m) return false;
+  let q = ""; try { q = decodeURIComponent(m[1]); } catch (e) {}
+  if (!/^[\w=&%.+-]{0,300}$/.test(q)) q = "sprache=" + LANG;
+  const c = localStorage.getItem(LS_LIZENZ_KEY), ok = !!c && await lizenzPruefen(c);
+  location.replace(CHAT + (q ? "?" + q : "") + (ok ? "#lizenz=" + encodeURIComponent(c) : "#stimme=keine"));
+  return true;
+}
 function lokalBox() { $("lokalbox").classList.toggle("hide", !($("provider").value === "lokal" && !lokalFrei())); lokalQuelle(); }
 // Namensnennung der gewaehlten Stimme (Lizenzpflicht CC BY), nur bei der besseren Stimme
 function lokalQuelle() {
   const q = $("lokalquelle"), ls = LS(), v = ls && $("provider").value === "lokal" && ls.ref ? ls.ref($("voice").value || "de") : null;
   q.hidden = !v; q.textContent = v ? T("lokalQuelle", v.name, v.quelle) : "";
+  $("lokalchat").hidden = !(v && lizenzOk && localStorage.getItem(LS_LIZENZ_KEY));
 }
 $("voice").addEventListener("change", () => {
   if ($("provider").value !== "lokal") return;
@@ -944,8 +962,9 @@ async function lizenzAusLink() {
   $("provider").value = "lokal"; localStorage.setItem("vorleser:provider", "lokal");
   $("provider").dispatchEvent(new Event("change")); lokalFreiFertig(); return true;
 }
-window.addEventListener("hashchange", lizenzAusLink);
+window.addEventListener("hashchange", async () => { if (!(await anChat())) lizenzAusLink(); });
 (async () => {
+  if (await anChat()) return;
   if (await lizenzAusLink()) return;
   const alt = localStorage.getItem(LS_LIZENZ_KEY);
   if (alt && await lizenzPruefen(alt)) { lizenzOk = true; lokalBox(); updateCount(); }
